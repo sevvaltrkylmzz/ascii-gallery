@@ -86,6 +86,29 @@ def image_to_ascii(path: str, cols: int, rows: int) -> AsciiFrame:
     return _frame_from_image(load_image(path), cols, rows, jitter=1.2)
 
 
+def ensure_own_window() -> None:
+    """If we're running inside whatever terminal launched us (e.g. an IDE's
+    integrated terminal), relaunch this same script in a fresh Terminal.app
+    window on macOS and exit the original process. No-op on other platforms
+    or if we're already the relaunched instance."""
+    if sys.platform != "darwin" or os.environ.get("ASCII_ENGINE_OWN_WINDOW"):
+        return
+    import shlex
+    import subprocess
+
+    script = os.path.abspath(sys.argv[0])
+    cwd = os.getcwd()
+    shell_cmd = (
+        f"cd {shlex.quote(cwd)} && "
+        f"ASCII_ENGINE_OWN_WINDOW=1 {shlex.quote(sys.executable)} {shlex.quote(script)}"
+    )
+    # Escape for embedding inside an AppleScript double-quoted string literal.
+    escaped = shell_cmd.replace("\\", "\\\\").replace('"', '\\"')
+    applescript = f'tell application "Terminal" to do script "{escaped}"'
+    subprocess.Popen(["osascript", "-e", applescript])
+    sys.exit(0)
+
+
 def term_size(max_cols: int = 220, max_rows: int = 90):
     size = shutil.get_terminal_size(fallback=(100, 40))
     cols = min(max_cols, size.columns - 2)

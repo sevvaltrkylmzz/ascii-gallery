@@ -11,9 +11,10 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "common"))
 
-from ascii_engine import play  # noqa: E402
+from ascii_engine import ensure_own_window, play  # noqa: E402
 
 IMAGE = os.path.join(os.path.dirname(__file__), "assets", "starry_night.jpg")
 
 if __name__ == "__main__":
+    ensure_own_window()
     play(IMAGE, title="Starry Night - Vincent van Gogh (1889)")
