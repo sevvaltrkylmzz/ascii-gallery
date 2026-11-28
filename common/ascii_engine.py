@@ -104,7 +104,12 @@ def ensure_own_window() -> None:
     )
     # Escape for embedding inside an AppleScript double-quoted string literal.
     escaped = shell_cmd.replace("\\", "\\\\").replace('"', '\\"')
-    applescript = f'tell application "Terminal" to do script "{escaped}"'
+    applescript = (
+        f'tell application "Terminal"\n'
+        f'    activate\n'
+        f'    do script "{escaped}"\n'
+        f'end tell'
+    )
     subprocess.Popen(["osascript", "-e", applescript])
     sys.exit(0)
 
