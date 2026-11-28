@@ -105,9 +105,11 @@ def ensure_own_window() -> None:
     # Escape for embedding inside an AppleScript double-quoted string literal.
     escaped = shell_cmd.replace("\\", "\\\\").replace('"', '\\"')
     applescript = (
+        f'tell application "Finder" to set screenBounds to bounds of window of desktop\n'
         f'tell application "Terminal"\n'
         f'    activate\n'
         f'    do script "{escaped}"\n'
+        f'    set bounds of front window to screenBounds\n'
         f'end tell'
     )
     subprocess.Popen(["osascript", "-e", applescript])

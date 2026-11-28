@@ -11,6 +11,10 @@ neyin belirdiğini görebilirsin.
 
 ![Starry Night ASCII önizleme](project1_starry_night/assets/preview.png)
 
+## project2_water_lilies — Water Lilies, Setting Sun (Monet, 1907)
+
+![Water Lilies ASCII önizleme](project2_water_lilies/assets/preview.png)
+
 ## Nasıl çalıştırılır
 
 Gereken tek şey Python 3 ve birkaç kütüphane.
@@ -18,6 +22,7 @@ Gereken tek şey Python 3 ve birkaç kütüphane.
 ```bash
 pip install -r requirements.txt
 python3 project1_starry_night/starry_night.py
+python3 project2_water_lilies/water_lilies.py
 ```
 
 Birkaç ipucu:
@@ -42,7 +47,12 @@ ascii-gallery/
       starry_night.jpg  # orijinal tablo
       preview.png        # ASCII halinin ekran görüntüsü
     starry_night.py       # bu proje için çalıştırılacak dosya
-  project2_.../            # bir sonraki tablo, aynı yapıda
+  project2_water_lilies/
+    assets/
+      water_lilies.jpg  # orijinal tablo
+      preview.png        # ASCII halinin ekran görüntüsü
+    water_lilies.py       # bu proje için çalıştırılacak dosya
+  project3_.../            # bir sonraki tablo, aynı yapıda
 ```
 
 Her proje klasörü kendi içinde bağımsız: bir `assets/` klasörü ve
