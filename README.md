@@ -1,41 +1,63 @@
 # ascii-gallery
 
-Famous paintings, reborn as colored ASCII art in your terminal — each one
-pulses (shrink/grow breathing) and then slowly swirls into focus until the
-full picture appears.
+Ünlü tabloları terminalde renkli ASCII sanatına çeviren küçük bir proje.
+Çalıştırdığında resmin ortasından yakın bir kesitle başlıyor, sonra
+yavaşça uzaklaşıp (zoom-out) tüm tabloyu gösteriyor.
 
-## Structure
+Aşağıda her proje klasöründe hangi tablonun olduğunu ve sonunda ekranda
+neyin belirdiğini görebilirsin.
 
-```
-ascii-gallery/
-  common/
-    ascii_engine.py   # image -> ASCII grid + breathing/reveal animation
-    fetch_image.py     # helper to download a painting for a new project
-  project1_starry_night/
-    assets/starry_night.jpg
-    starry_night.py
-  project2_.../         # next painting, same pattern
-```
+## project1_starry_night — Yıldızlı Gece (Van Gogh, 1889)
 
-Each `projectN_*` folder is self-contained: an `assets/` image and a short
-script that calls into `common/ascii_engine.py`.
+![Starry Night ASCII önizleme](project1_starry_night/assets/preview.png)
 
-## Run
+## Nasıl çalıştırılır
+
+Gereken tek şey Python 3 ve birkaç kütüphane.
 
 ```bash
 pip install -r requirements.txt
 python3 project1_starry_night/starry_night.py
 ```
 
-Make your terminal window reasonably large (and dark background +
-truecolor support) before running — the ASCII grid sizes itself to fit.
-Press Ctrl+C to stop early.
+Birkaç ipucu:
 
-## Adding a new painting
+- Çalıştırmadan önce terminal penceresini olabildiğince büyük aç. Resim,
+  terminal boyutuna göre ayarlanıyor; pencere ne kadar büyükse detay da o
+  kadar fazla oluyor.
+- Terminalinin karanlık bir tema kullanması ve "truecolor" desteklemesi
+  gerekiyor (Mac'teki Terminal ve iTerm2 zaten destekliyor).
+- Animasyonu erken durdurmak istersen Ctrl+C yeterli.
 
-1. Find a public-domain image (Wikimedia Commons works well — grab a
-   `.../thumb/.../1280px-...jpg` URL so the file stays small).
-2. `mkdir -p projectN_name/assets`
-3. `python3 common/fetch_image.py <url> projectN_name/assets/name.jpg`
-4. Copy `project1_starry_night/starry_night.py`, point `IMAGE` at the new
-   file, and update the title.
+## Klasör yapısı
+
+```
+ascii-gallery/
+  common/
+    ascii_engine.py     # resmi ASCII ızgarasına çevirip zoom-out animasyonunu çalıştıran asıl motor
+    render_preview.py   # README'deki önizleme görsellerini üretmek için kullanılan yardımcı script
+    fetch_image.py      # yeni bir proje için internetten tablo indirmeye yarayan yardımcı script
+  project1_starry_night/
+    assets/
+      starry_night.jpg  # orijinal tablo
+      preview.png        # ASCII halinin ekran görüntüsü
+    starry_night.py       # bu proje için çalıştırılacak dosya
+  project2_.../            # bir sonraki tablo, aynı yapıda
+```
+
+Her proje klasörü kendi içinde bağımsız: bir `assets/` klasörü ve
+`common/ascii_engine.py` motorunu çağıran kısa bir script içeriyor.
+
+## Yeni bir tablo eklemek istersen
+
+1. Telif hakkı olmayan bir görsel bul (Wikimedia Commons iyi bir kaynak —
+   dosyanın küçük kalması için `.../thumb/.../1280px-...jpg` gibi bir URL
+   seç).
+2. `mkdir -p projectN_isim/assets` komutuyla klasörü oluştur.
+3. `python3 common/fetch_image.py <url> projectN_isim/assets/isim.jpg`
+   komutuyla görseli indir.
+4. `project1_starry_night/starry_night.py` dosyasını kopyala, içindeki
+   `IMAGE` yolunu ve başlığı yeni tabloya göre güncelle.
+5. İstersen önizleme görselini de şu komutla üret:
+   `python3 common/render_preview.py projectN_isim/assets/isim.jpg projectN_isim/assets/preview.png`
+   ve README'ye ekle.
